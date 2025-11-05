@@ -1,0 +1,61 @@
+{% extends "supplier/header.html" %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+<div class="alert alert-danger" id="alert-message">
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</div>
+
+<script>
+    setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+</script>
+{% endif %}
+
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Request List</h2>
+    
+        <!-- Table to Display Medicines -->
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Medicine</th>
+                    <th>Quantity</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in requests %}
+                <tr>
+                    <td>{{ request.request_id }}</td>  <!-- Display Request ID -->
+                    <td>{{ request.medicine.name }}</td> <!-- assuming 'name' is a field in MedicineDetails -->
+                    <td>{{ request.quantity }}</td>
+                    <td>{{ request.discription}}</td>
+                    <td>{{ request.status }}</td>
+                    <td>
+                        <!-- Accept Form -->
+                        <form action="{% url 'accept_request' request.request_id %}" method="POST" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" value="{{ request.quantity }}" name="quantity"> <!-- Fixed input -->
+                            <button type="submit" class="btn btn-success">Accept</button>
+                        </form>
+                        
+                        <!-- Reject Form -->
+                        <form action="{% url 'reject_request' request.request_id %}" method="POST" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+{% endblock %}

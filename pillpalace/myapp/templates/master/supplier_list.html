@@ -1,0 +1,37 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Supplier List</h2>
+
+    <!-- Table to Display Medicines -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>name</th>
+                <th>phone</th>
+                <th>email</th>
+                <th>address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for supplier_list in data %}
+            <tr>
+                <td>{{ supplier_list.Name }}</td> 
+                <td>{{ supplier_list.phone_number }}</td>
+                <td>{{ supplier_list.Email }}</td> 
+                <td>{{ supplier_list.Address }}</td>
+                <td>
+                   <a href="{%  url 'sdelete' %}?supplier_id={{supplier_list.supplier_id}}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+
+{% endblock content %}

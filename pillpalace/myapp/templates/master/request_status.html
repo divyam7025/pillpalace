@@ -1,0 +1,36 @@
+{% extends "master/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Request List</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Request ID</th>
+                <th>Medicine</th>
+                <th>Quantity <h6>(requested)</h6></th>
+                <th>Description</th>
+                <th>Status</th>
+                <th> Quantity <h6>(after)</h6></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in requests %}
+            <tr>
+                <td>{{ request.request_id }}</td>
+                <td>{{ request.medicine.name }}</td>
+                <td>{{ request.quantity }}</td>
+                <td>{{ request.discription }}</td>
+                <td {% if request.status == "Accepted" %}class="text-success"{% elif request.status == "pending" %}class="text-warning"{% elif request.status == "Rejected" %}class="text-danger"{% endif %}> <b>{{ request.status }}</b> </td>
+
+                <td>{{ request.medicine.available_quantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

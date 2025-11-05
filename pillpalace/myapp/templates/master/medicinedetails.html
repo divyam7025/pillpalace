@@ -1,0 +1,89 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-8">
+            <!-- Card for the form -->
+            <div class="card shadow-lg border-primary">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">Add Medicine</h3>
+                </div>
+                <div class="card-body">
+
+                    {% if messages %}
+                    <div class="alert alert-danger" id="alert-message">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <script>
+                        setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+                    </script>
+                    {% endif %}
+
+                    <!-- Form starts -->
+                    <form action="{% url 'medicinedetails' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- First Row: Medicine Name and Category -->
+                        <div class="row">
+                            <div class="col-lg-6 form-group">
+                                <label for="inputName" class="font-weight-bold">Name</label>
+                                <input type="text" class="form-control" id="inputName" name="Name" placeholder="Enter medicine name" required>
+                            </div>
+
+                            <div class="col-lg-6 form-group">
+                                <label for="inputCategory" class="font-weight-bold">Category</label>
+                                <select class="form-control" id="inputCategory" name="Category" required>
+                                    <option value="">Select Category</option>
+                                    {% for category in categories %}
+                                        <option value="{{ category.category_id }}">{{ category.category_id }}{{ category.category }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Second Row: Description and Price -->
+                        <div class="row">
+                            <div class="col-lg-6 form-group mt-3">
+                                <label for="inputDescription" class="font-weight-bold">Description</label>
+                                <input type="text" class="form-control" id="inputDescription" name="Description" placeholder="Enter medicine description" required>
+                            </div>
+
+                            <div class="col-lg-6 form-group  mt-3">
+                                <label for="inputPrice" class="font-weight-bold">Price</label>
+                                <input type="number" class="form-control" id="inputPrice" name="Price" placeholder="Enter price" required>
+                            </div>
+                        </div>
+
+                        <!-- Third Row: Available Quantity and Upload Image -->
+                        <div class="row  mt-3">
+                            <div class="col-lg-6 form-group">
+                                <label for="inputQuantity" class="font-weight-bold">Available Quantity</label>
+                                <input type="number" class="form-control" id="inputQuantity" name="available_quantity" placeholder="Enter quantity available" required>
+                            </div>
+
+                            <div class="col-lg-6 form-group">
+                                <label for="inputImage" class="font-weight-bold">Upload Image</label>
+                                <input type="file" class="form-control" id="inputImage" name="image" accept="image/*" required>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: 15px; transition: 0.3s; width: 50%;">Add Medicine</button>
+                        </div>
+
+                    </form>
+                    <!-- Form ends -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

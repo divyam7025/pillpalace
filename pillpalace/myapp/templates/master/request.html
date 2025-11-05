@@ -1,0 +1,56 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-8">
+            <div class="card shadow-lg border-primary">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">Send Request</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'request' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-lg-6 form-group mt-3">
+                                <label for="inputMedicine" class="font-weight-bold">Medicine</label>
+                                <select class="form-control" id="inputMedicine" name="medicine" required multiple>
+                                    <option value=""  disabled>Select Medicine</option>
+                                    {% for medicine in medicines %}
+                                        <option value="{{ medicine.medicine_id }}">{{ medicine.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-lg-6 form-group mt-3">
+                                <label for="inputSupplier" class="font-weight-bold">Supplier</label>
+                                <select class="form-control" id="inputSupplier" name="supplier" required>
+                                    <option value="" disabled selected>Select Supplier</option>
+                                    {% for s in supplier %}
+                                        <option value="{{ s.supplier_id }}">{{ s.Name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6 form-group mt-3">
+                                <label for="inputQuantity" class="font-weight-bold">Quantity</label>
+                                <input type="number" class="form-control" id="inputQuantity" name="quantity" placeholder="Enter quantity" required>
+                            </div>
+                            <div class="col-lg-6 form-group mt-3">
+                                <label for="inputDescription" class="font-weight-bold">Description</label>
+                                <input type="text" class="form-control" id="inputDescription" name="description" placeholder="Enter medicine description">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: 15px; transition: 0.3s; width: 50%;">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

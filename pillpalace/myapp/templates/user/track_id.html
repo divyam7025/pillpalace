@@ -1,0 +1,79 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mb-4 border-light shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title fw-bold text-primary">Delivery Tracking</h5>
+                
+
+                <!-- Progress Bar Section -->
+                <div class="progress-card mt-3">
+                    <div class="d-flex justify-content-between mb-2 px-2">
+                        <span class="text-muted">Picked up</span>
+                        <span class="text-muted">Pending delivery</span>
+                        <span class="text-muted">Out for delivery</span>
+                        <span class="text-muted fw-bold">Delivered</span>
+                    </div>
+                    <div class="progress mb-3" style="height: 10px;">
+                        <div role="progressbar"
+                        {% if data.status == 'Pending delivery' %} 
+                            style="width: 40%;" aria-valuenow="40" class="progress-bar bg-danger"
+                        {% elif data.status == 'Out for delivery' %}
+                            style="width: 70%;" aria-valuenow="70" class="progress-bar bg-warning"
+                        {% elif data.status == 'Delivered' %} 
+                            style="width: 100%;" aria-valuenow="100" class="progress-bar bg-success"
+                        {% else %} 
+                            style="width: 10%;" aria-valuenow="10" class="progress-bar bg-secondary"
+                        {% endif %}
+                        aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <hr class="my-3">
+                <h6 class="fw-bold text-center mb-4 text-primary">Delivery Details</h6>
+
+                <div class="border p-4 rounded shadow-sm bg-light">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 text-center">
+                            <!-- Sender Details -->
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <i class="fas fa-user text-primary me-2"></i>
+                                    <strong class="text-dark">Sender:</strong>
+                                </p>
+                                <p class="mb-1 text-muted">{{ data.supplier.Name }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if data.delivered_date %}
+                <div class="text-center mt-4">
+                    <p class="fw-bold text-success">
+                        <i class="fas fa-check-circle"></i> Delivered on: {{ data.date }}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS Styling for Better Alignment & Animation -->
+<style>
+    .card:hover {
+        transform: scale(1.02);
+        transition: transform 0.2s;
+    }
+    .progress-bar {
+        transition: width 0.4s;
+    }
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+</style>
+
+{% endblock content %}

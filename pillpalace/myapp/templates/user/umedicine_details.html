@@ -1,0 +1,91 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4 text-primary">Available Medicines</h2>
+    <div class="col-lg-6 m-auto">  
+        {% if messages %}
+      <div id="messages-container" style="transition: opacity 1s ease-out;">
+          {% for message in messages %}
+              <h6 class="alert alert-success p-2">{{ message }}</h6>
+          {% endfor %}
+      </div>
+      <script>
+          setTimeout(() => {
+              const container = document.getElementById('messages-container');
+              if (container) {
+                  container.style.opacity = '0';
+                  setTimeout(() => container.style.display = 'none', 1000); 
+              }
+          }, 1200);
+      </script>
+     {% endif %}</div>
+
+    <!-- Search Form - Positioned at Top Right -->
+    <form class="" style="top: 20px; right: 20px;" method="GET" action="{% url 'umedicine_details' %}">
+        <input class="form-control" type="search" name="q" placeholder="Search Medicines" aria-label="Search" value="{{ request.GET.q }}">
+        <button class="btn btn-outline-primary my-2 my-sm-0 mt-3" type="submit">Search</button>
+    </form>
+
+    <!-- Display No Results Message -->
+    {% if data.count == 0 %}
+        <p class="text-center mt-3">No medicines found matching your search criteria.</p>
+    {% endif %}
+
+    <!-- Medicines Cards - Centered and Styled Properly -->
+    <div class="row mt-4 justify-content-center">
+        {% for medicine in data %}
+        <div class="col-md-4 mb-4 d-flex justify-content-center">
+            <div class="card shadow-lg border-0 rounded-lg" style="width: 18rem; border-radius: 20px;">
+                <img src="{{ medicine.image.url }}" class="card-img-top" alt="{{ medicine.name }}" style="height: 200px; object-fit: cover; border-top-left-radius: 20px; border-top-right-radius: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title text-center">{{ medicine.name }}</h5>
+                    <p class="card-text">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-folder-lock fs-4 me-2 text-muted"></i>
+                            <strong>Category:</strong> {{ medicine.category.category }} 
+                        </div>
+                        <div class="d-flex align-items-center mt-2">
+                            <i class="bi bi-file-earmark-text fs-4 me-2 text-muted"></i>
+                            <strong>Description:</strong> {{ medicine.description|truncatewords:5 }} 
+                        </div>
+                        <div class="d-flex align-items-center mt-2">
+                            <i class="bi bi-currency-dollar fs-4 me-2 text-muted"></i>
+                            <strong>Price:</strong> ${{ medicine.price }} 
+                        </div>
+                        <div class="d-flex align-items-center mt-2">
+                            <i class="bi bi-box fs-4 me-2 text-muted"></i>
+                            <strong>Available Quantity:</strong> {{ medicine.available_quantity }} 
+                        </div>
+                    </p>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'purchase' %}?medicine_id={{ medicine.medicine_id }}" class="btn btn-primary w-100">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination (if more than one page) -->
+    {% if data.has_other_pages %}
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center mt-4">
+                {% if data.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page=1&q={{ request.GET.q }}">First</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ data.previous_page_number }}&q={{ request.GET.q }}">Previous</a></li>
+                {% endif %}
+                <li class="page-item disabled">
+                    <span class="page-link">Page {{ data.number }} of {{ data.paginator.num_pages }}</span>
+                </li>
+                {% if data.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ data.next_page_number }}&q={{ request.GET.q }}">Next</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ data.paginator.num_pages }}&q={{ request.GET.q }}">Last</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+
+{% endblock content %}

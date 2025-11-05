@@ -1,0 +1,116 @@
+{% extends 'master/header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4 border-light shadow-sm">
+            <div class="card-body text-center mt-3">
+                <h5 class="fw-bold">Supplier: {{ data.supplier.Name }}</h5>
+                <h6><i class="fas fa-user"></i> Ordered By: {{ data.user.Name }}</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card mb-4 border-light shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">Tracking Information</h5>
+                <h3 class="text-muted">
+                    <strong class="text-danger">Tracking Id: <b>{{ data.tracking_id }}</b></strong>
+                </h3>
+                <div class="progress-card mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Picked up</span>
+                        <span class="text-muted">Pending delivery</span>
+                        <span class="text-muted">Out for delivery</span>
+                        <span class="text-muted fw-bold">Delivered</span>
+                    </div>
+                    <div class="progress mb-2" style="height: 10px;">
+                        <div role="progressbar"
+                        {% if data.status == 'Pending delivery' %} 
+                            style="width: 40%;" aria-valuenow="40" class="progress-bar bg-danger"
+                        {% elif data.status == 'Out for delivery' %}
+                            style="width: 70%;" aria-valuenow="70" class="progress-bar bg-success"
+                        {% elif data.status == 'Delivered' %} 
+                            style="width: 100%;" aria-valuenow="100" class="progress-bar bg-info"
+                        {% else %} 
+                            style="width: 10%;" aria-valuenow="10" class="progress-bar bg-warning"
+                        {% endif %}
+                        aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <h6 class="fw-bold text-center mb-4 text-primary">Supplier &rarr; User</h6>
+
+                <div class="border p-4 rounded shadow-sm" style="background-color: #f8f9fa;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Supplier Details -->
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <i class="fas fa-user text-primary me-2"></i><strong class="text-dark">Supplier:</strong>
+                                </p>
+                                <p class="mb-1 text-muted">
+                                    {{ data.supplier.Name }} 
+                                    <span class="text-muted">({{ data.supplier.phone_number }})</span>
+                                </p>
+                            </div>
+
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <i class="fas fa-map-marker-alt text-primary me-2"></i><strong class="text-dark">Supplier Address:</strong>
+                                </p>
+                                <p class="mb-1 text-muted">
+                                    <small>{{ data.supplier.Address }}</small>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- User Details -->
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <i class="fas fa-user text-primary me-2"></i><strong class="text-dark">User:</strong>
+                                </p>
+                                <p class="mb-1 text-muted">
+                                    {{ data.user.Name }} 
+                                    <span class="text-muted">({{ data.user.phone_number }})</span>
+                                </p>
+                            </div>
+
+                            <div class="mb-3">
+                                <p class="mb-1">
+                                    <i class="fas fa-map-marker-alt text-primary me-2"></i><strong class="text-dark">User Address:</strong>
+                                </p>
+                                <p class="mb-1 text-muted">
+                                    <small>{{ data.user.Address }}</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if data.delivered_date %}
+                <div class="text-center mt-4">
+                    <p class="fw-bold text-success">
+                        <i class="fas fa-check-circle"></i> Delivered on: {{ data.delivered_date }}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.card:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s;
+}
+.progress-bar {
+    transition: width 0.4s;
+}
+</style>
+
+{% endblock content %}

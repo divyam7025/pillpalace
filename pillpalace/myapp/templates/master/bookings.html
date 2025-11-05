@@ -1,0 +1,83 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+<h2 class="text-center mb-5 text-primary font-weight-bold">All Bookings</h2>
+
+<div class="container my-5">
+
+    <!-- Table to Display Bookings -->
+    <table class="table table-bordered table-striped table-hover shadow-lg rounded-lg">
+        <thead class="thead-light bg-info text-white">
+            <tr>
+                <th>User Details</th>
+                <th>Medicine</th>
+                <th>Amount Paid</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr class="align-middle">
+                <td class="py-4">
+                    <strong class="text-dark">{{ booking.user.Name }}</strong><br>
+                    <small class="text-muted">Phone: {{ booking.user.phone_number }}</small><br>
+                    <small class="text-muted">Email: {{ booking.user.Email }}</small><br>
+                    <small class="text-muted">Address: {{ booking.user.Address }}</small>
+                </td>
+                <td class="py-4 text-center">
+                    <img src="{{ booking.medicine.image.url }}" alt="{{ booking.medicine.name }}" width="70" height="70" class="mb-3">
+                    <strong class="d-block text-success">{{ booking.medicine.name }}</strong>
+                </td>
+                <td class="py-4 text-center text-danger">
+                    <strong>${{ booking.total_price }}</strong>
+                </td>
+                <td class="py-4 text-center">
+                    <h3 class="font-weight-bold text-primary">{{ booking.quantity }}</h3>
+                    <br>
+                    <small class="text-muted">Date: {{ booking.date|date:"d M Y H:i" }}</small>
+                </td>
+                <td>
+                    <div class="card p-3 border-0">
+                        <p class="card-category mb-2">
+                            <small>Current Status:</small>
+                            <small><span class="status-badge 
+                                {% if booking.status == 'Out for delivery' %} 
+                                    bg-success 
+                                {% elif booking.status == 'Delivered' %} 
+                                    bg-info 
+                                {% else %} 
+                                    bg-warning 
+                                {% endif %} 
+                                text-white p-1 rounded">
+                                {{ booking.status }}
+                            </span></small>
+                        </p>
+                        
+                        {% if booking.status == 'Delivered' %}
+                            <h5 class="text-success">Delivered</h5>
+                        {% else %}
+                        <form action="{% url 'update_status' %}" method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="status">Update Delivery Status</label>
+                                <select name="status" required class="form-control">
+                                    <option value="" disabled selected>--Select--</option>
+                                    <option value="Out for delivery" {% if booking.status == "Out for delivery" %}selected{% endif %}>Out for delivery</option>
+                                    <option value="Delivered" {% if booking.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                                </select>
+                            </div>
+                            <input type="hidden" name="purchase_id" value="{{ booking.purchase_id }}">
+                            <input type="submit" class="btn btn-primary btn-sm mt-2" value="Update Status">
+                        </form>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

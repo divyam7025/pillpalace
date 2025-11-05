@@ -1,0 +1,46 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Medicine List</h2>
+
+    <!-- Table to Display Medicines -->
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Available Quantity</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for medicine in data %}
+            <tr>
+                <td>{{ medicine.name }}</td>
+                <td>{{ medicine.category.category }}</td> <!-- Display the Category Name -->
+                <td>{{ medicine.description }}</td>
+                <td>${{ medicine.price }}</td>
+                <td>{{ medicine.available_quantity }}</td>
+                <td>
+                    {% if medicine.image %}
+                        <img src="{{ medicine.image.url }}" alt="{{ medicine.name }}" style="width: 50px; height: 50px; object-fit: cover;">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                <td>
+                   <a href="{% url 'delete' %}?medicine_id={{medicine.medicine_id}}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock content %}

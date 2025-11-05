@@ -1,0 +1,84 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-between">
+        <!-- Form Section on Left Side -->
+        <div class="col-md-6">
+            {% if messages %}
+            <div class="alert alert-danger" id="alert-message">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            <script>
+                setTimeout(() => document.getElementById('alert-message').style.display = 'none', 3000);
+            </script>
+            {% endif %}
+            
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">Add Category</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'category' %}" method="POST">
+                        {% csrf_token %}
+                        
+                        <!-- Category Input -->
+                        <div class="form-group">
+                            <label for="inputCategory" class="font-weight-bold">Category</label>
+                            <input type="text" class="form-control" id="inputCategory" name="Category" placeholder="Enter category name" required>
+                        </div>
+                        
+                        <!-- Description Input (TextArea) -->
+                        <div class="form-group mt-3">
+                            <label for="inputDescription" class="font-weight-bold">Description</label>
+                            <textarea class="form-control" id="inputDescription" name="description" rows="4" placeholder="Enter category description" required></textarea>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg" style="border-radius: 30px; transition: 0.3s; width: 50%;">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section on Right Side -->
+        <div class="col-md-5">
+            <div class="card shadow-lg">
+                <div class="card-header bg-info text-white text-center py-4">
+                    <h3 class="mb-0">Existing Categories</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>No</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in categories %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.category }}</td>
+                                <td>{{ i.description }}</td>
+                                <td><a href="{% url 'category' %}?category_id={{ i.category_id }}" class="btn btn-danger btn-sm" style="border-radius: 20px;">Delete</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

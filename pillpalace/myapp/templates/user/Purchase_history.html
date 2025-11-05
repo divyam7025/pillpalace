@@ -1,0 +1,91 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<h2 class="text-center text-primary mb-4">Purchase History</h2>
+
+<div class="container">
+    <div class="card shadow-lg">
+        <div class="card-header bg-info text-white text-center py-4">
+            <h4 class="mb-0">Your Medicine Purchases</h4>
+        </div>
+        <div class="card-body">
+            <!-- Table for Purchase History -->
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>No</th>
+                        <th>Medicine</th>
+                        <th>Quantity</th>
+                        <th>Total Price</th>
+                        <th>Order Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for purchase in history %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            {{ purchase.medicine.name }}
+                            <br><small>{{ purchase.date|date:"d M Y H:i" }}</small>
+                            <br>{{ purchase.status }}
+                        </td>
+                        <td>{{ purchase.quantity }}</td>
+                        <td>${{ purchase.total_price }}</td>
+                        <td>
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#trackModal{{ purchase.purchase_id }}">
+                                Track Order
+                            </button>
+                        </td>
+                    </tr>
+
+                    <div class="modal fade" id="trackModal{{ purchase.purchase_id }}" tabindex="-1" aria-labelledby="trackModalLabel{{ purchase.purchase_id }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="trackModalLabel{{ purchase.purchase_id }}">Order Tracking</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    
+                                    <p><strong>Status:</strong> {{ purchase.status }}</p>
+
+                                    <div class="progress-card mt-3">
+                                        <div class="d-flex justify-content-between mb-2 px-2">
+                                            <span class="text-muted">Pending delivery</span>
+                                            <span class="text-muted">Out for delivery</span>
+                                            <span class="text-muted fw-bold">Delivered</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 10px;">
+                                            <div role="progressbar"
+                                                {% if purchase.status == 'Pending delivery' %} 
+                                                    style="width: 40%;" aria-valuenow="40" class="progress-bar bg-danger"
+                                                {% elif purchase.status == 'Out for delivery' %}
+                                                    style="width: 70%;" aria-valuenow="70" class="progress-bar bg-warning"
+                                                {% elif purchase.status == 'Delivered' %} 
+                                                    style="width: 100%;" aria-valuenow="100" class="progress-bar bg-success"
+                                                {% else %} 
+                                                    style="width: 10%;" aria-valuenow="10" class="progress-bar bg-secondary"
+                                                {% endif %}
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No purchases found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
